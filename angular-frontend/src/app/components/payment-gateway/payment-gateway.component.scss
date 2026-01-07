@@ -1,0 +1,263 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+}
+
+.container {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 1000px;
+  width: 100%;
+  margin: 20px auto;
+  overflow: hidden;
+}
+
+.header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 40px 30px;
+  text-align: center;
+
+  h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-size: 1.1em;
+    opacity: 0.9;
+  }
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  padding: 40px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+
+  h2 {
+    color: #333;
+    font-size: 1.3em;
+    border-bottom: 3px solid #667eea;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  label {
+    color: #555;
+    font-weight: 600;
+    font-size: 0.95em;
+  }
+
+  input,
+  select,
+  textarea {
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 1em;
+    transition: border-color 0.3s;
+    font-family: inherit;
+
+    &:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+}
+
+button {
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  &[style*="background: #e74c3c"]:hover:not(:disabled) {
+    box-shadow: 0 10px 20px rgba(231, 76, 60, 0.3);
+  }
+}
+
+.response-section {
+  grid-column: 1 / -1;
+  border-top: 2px solid #e0e0e0;
+  padding-top: 30px;
+}
+
+.response-box {
+  background: #f5f5f5;
+  border-left: 4px solid #667eea;
+  padding: 20px;
+  border-radius: 6px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9em;
+  max-height: 300px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #333;
+
+  &.error {
+    border-left-color: #e74c3c;
+    background: #ffe6e6;
+    color: #c0392b;
+  }
+
+  &.success {
+    border-left-color: #2ecc71;
+    background: #e6ffe6;
+    color: #27ae60;
+  }
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85em;
+  font-weight: 600;
+  margin-top: 10px;
+
+  &.completed,
+  &.success {
+    background: #2ecc71;
+    color: white;
+  }
+
+  &.error,
+  &.failed {
+    background: #e74c3c;
+    color: white;
+  }
+
+  &.pending,
+  &.processing {
+    background: #f39c12;
+    color: white;
+  }
+}
+
+.loading {
+  display: none;
+  text-align: center;
+  color: #667eea;
+  font-weight: 600;
+  padding: 20px;
+
+  &.active {
+    display: block;
+  }
+}
+
+.spinner {
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #667eea;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  animation: spin 1s linear infinite;
+  display: inline-block;
+  margin-right: 10px;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.history-item {
+  background: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  padding: 15px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+
+  .history-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .history-item-id {
+    font-weight: 600;
+    color: #333;
+    font-size: 0.9em;
+  }
+
+  .history-item-amount {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #667eea;
+  }
+
+  .history-item-status {
+    font-size: 0.85em;
+    color: #666;
+    margin-top: 5px;
+  }
+}
+
+@media (max-width: 768px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+
+  .header h1 {
+    font-size: 1.8em;
+  }
+
+  .response-section {
+    grid-column: 1;
+  }
+}

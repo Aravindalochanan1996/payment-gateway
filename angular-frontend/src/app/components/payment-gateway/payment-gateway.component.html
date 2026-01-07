@@ -1,0 +1,208 @@
+<div class="container">
+  <!-- Header -->
+  <div class="header">
+    <h1>💳 Payment Gateway Testing</h1>
+    <p>Test your payment gateway API endpoints</p>
+  </div>
+
+  <div class="content">
+    <!-- Process Payment Section -->
+    <div class="section">
+      <h2>Process Payment</h2>
+      
+      <div class="form-group">
+        <label for="amount">Amount *</label>
+        <input 
+          type="number" 
+          id="amount" 
+          [(ngModel)]="amount" 
+          placeholder="100.00" 
+          step="0.01" 
+          min="0">
+      </div>
+
+      <div class="form-group">
+        <label for="currency">Currency *</label>
+        <select id="currency" [(ngModel)]="currency">
+          <option *ngFor="let curr of currencies" [value]="curr">{{ curr }}</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="paymentMethod">Payment Method *</label>
+        <select id="paymentMethod" [(ngModel)]="paymentMethod">
+          <option *ngFor="let method of paymentMethods" [value]="method.value">
+            {{ method.label }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="customerEmail">Customer Email *</label>
+        <input 
+          type="email" 
+          id="customerEmail" 
+          [(ngModel)]="customerEmail" 
+          placeholder="customer@example.com">
+      </div>
+
+      <div class="form-group">
+        <label for="customerName">Customer Name</label>
+        <input 
+          type="text" 
+          id="customerName" 
+          [(ngModel)]="customerName" 
+          placeholder="John Doe">
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea 
+          id="description" 
+          [(ngModel)]="description" 
+          placeholder="Payment description..."></textarea>
+      </div>
+
+      <button (click)="processPayment()" [disabled]="isLoading">
+        <span *ngIf="!isLoading">Process Payment</span>
+        <span *ngIf="isLoading"><span class="spinner"></span> Processing...</span>
+      </button>
+    </div>
+
+    <!-- Check Status & Refund Section -->
+    <div class="section">
+      <h2>Payment Operations</h2>
+
+      <div class="form-group">
+        <label for="transactionId">Transaction ID *</label>
+        <input 
+          type="text" 
+          id="transactionId" 
+          [(ngModel)]="transactionId" 
+          placeholder="Enter transaction ID">
+      </div>
+
+      <button (click)="checkStatus()" [disabled]="isLoading">
+        <span *ngIf="!isLoading">Check Status</span>
+        <span *ngIf="isLoading"><span class="spinner"></span> Loading...</span>
+      </button>
+
+      <hr style="border: none; border-top: 2px solid #e0e0e0; margin: 20px 0;">
+
+      <h2 style="border: none; margin-top: 0;">Refund Payment</h2>
+
+      <div class="form-group">
+        <label for="refundAmount">Refund Amount (optional)</label>
+        <input 
+          type="number" 
+          id="refundAmount" 
+          [(ngModel)]="refundAmount" 
+          placeholder="Leave empty for full refund" 
+          step="0.01" 
+          min="0">
+      </div>
+
+      <button (click)="refundPayment()" [disabled]="isLoading" style="background: #e74c3c;">
+        <span *ngIf="!isLoading">Process Refund</span>
+        <span *ngIf="isLoading"><span class="spinner"></span> Processing...</span>
+      </button>
+    </div>
+
+    <!-- Payment History Section -->
+    <div class="section">
+      <h2>Payment History</h2>
+
+      <div class="form-group">
+        <label for="historyLimit">Limit</label>
+        <input 
+          type="number" 
+          id="historyLimit" 
+          [(ngModel)]="historyLimit" 
+          min="1">
+      </div>
+
+      <div class="form-group">
+        <label for="historyOffset">Offset</label>
+        <input 
+          type="number" 
+          id="historyOffset" 
+          [(ngModel)]="historyOffset" 
+          min="0">
+      </div>
+
+      <button (click)="fetchHistory()" [disabled]="isLoading">
+        <span *ngIf="!isLoading">Load History</span>
+        <span *ngIf="isLoading"><span class="spinner"></span> Loading...</span>
+      </button>
+
+      <div id="historyContainer" style="margin-top: 15px;">
+        <ng-container *ngIf="historyItems.length > 0">
+          <div *ngFor="let item of historyItems; let i = index" class="history-item">
+            <div class="history-item-header">
+              <div>
+                <div class="history-item-id">#{{ i + 1 }} - {{ item.localTransactionId }}</div>
+                <div class="history-item-status">Created: {{ item.createdAt | date: 'short' }}</div>
+              </div>
+              <div class="history-item-amount">{{ item.amount }} {{ item.currency }}</div>
+            </div>
+            <div style="font-size: 0.85em; color: #666;">
+              Status: <span class="status-badge" [class]="(item.status || 'pending').toLowerCase()">
+                {{ item.status || 'pending' }}
+              </span>
+            </div>
+          </div>
+        </ng-container>
+        <p *ngIf="historyItems.length === 0" style="color: #999; text-align: center;">
+          No transactions found
+        </p>
+      </div>
+    </div>
+
+    <!-- Server Status Section -->
+    <div class="section">
+      <h2>Server Status</h2>
+
+      <div class="form-group">
+        <label>API Base URL</label>
+        <div style="display: flex; gap: 10px;">
+          <input 
+            type="text" 
+            [(ngModel)]="apiUrl" 
+            style="flex: 1; margin-bottom: 0;">
+          <button (click)="updateApiUrl()" style="flex-shrink: 0; background: #667eea;">
+            Update
+          </button>
+        </div>
+      </div>
+
+      <button (click)="checkHealth()" [disabled]="isLoading">
+        <span *ngIf="!isLoading">Check Health</span>
+        <span *ngIf="isLoading"><span class="spinner"></span> Checking...</span>
+      </button>
+    </div>
+
+    <!-- Response Section -->
+    <div class="response-section">
+      <h2>Response</h2>
+
+      <div class="loading" [class.active]="isLoading">
+        <span class="spinner"></span>Loading...
+      </div>
+
+      <div 
+        class="response-box" 
+        [class.error]="responseError"
+        [class.success]="!responseError && response"
+        *ngIf="response && !isLoading">
+        {{ getResponseJson() }}
+      </div>
+
+      <div 
+        class="response-box" 
+        *ngIf="!response && !isLoading"
+        style="color: #999;">
+        No response yet
+      </div>
+    </div>
+  </div>
+</div>
